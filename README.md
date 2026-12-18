@@ -24,3 +24,7 @@ HTML5, CSS, JavaScript, manifest PWA e service worker. Sem dependências externa
 
 ## Segurança
 Nunca versionar senhas, tokens, credenciais ou fotos privadas em repositório público. Arquivos de ambiente devem permanecer fora do Git.
+
+
+## Teste de cópia local (ramo de melhorias)
+A aba Extrato permite salvar o estado persistido em um arquivo protegido por frase-senha. É uma cópia local, não é sincronização em nuvem ou autenticação. A restauração é bloqueada em qualquer navegador que já possua dados salvos. Validação manual em HTTPS: cadastrar lançamentos de exemplo, baixar backup, tentar senha incorreta e restaurar em um perfil limpo; conferir lançamentos, carteiras, metas e histórico. Não colocar em produção antes da verificação de criptografia, restauração, atualização PWA e interface em celular. Não utilizar dados financeiros reais na demonstração pública.

@@ -45,6 +45,25 @@
       <div class="sectionline"><h3>Lançamentos</h3><button class="primary" data-new="expense">+ Novo</button></div>
       <div class="filters"><button data-filter="all" class="selected">Todos</button><button data-filter="v">Vithor</button><button data-filter="t">Thaynara</button><button data-filter="shared">Conjunta</button></div>
       <div class="card" id="movimentos"></div>
+      <div class="card" style="margin-top:12px">
+        <details>
+          <summary><b>Cópia de segurança local</b></summary>
+          <p class="footnote">Proteja os registros já salvos com uma frase-senha. O arquivo fica no seu dispositivo. Guarde a frase-senha: não temos como recuperá-la.</p>
+          <form id="exportBackupForm">
+            <div class="field"><label for="backupPassword">Frase-senha</label><input type="password" id="backupPassword" autocomplete="new-password" minlength="12" required></div>
+            <div class="field"><label for="backupPasswordConfirm">Confirme a frase-senha</label><input type="password" id="backupPasswordConfirm" autocomplete="new-password" minlength="12" required></div>
+            <button class="secondary" id="createBackup" type="submit">Baixar cópia protegida</button>
+          </form>
+          <hr>
+          <form id="importBackupForm">
+            <p class="footnote">Restaure apenas em um navegador novo, sem registros salvos. O aplicativo nunca sobrescreve dados existentes.</p>
+            <div class="field"><label for="backupFile">Arquivo de backup</label><input type="file" id="backupFile" accept=".vtbackup,application/json" required></div>
+            <div class="field"><label for="restorePassword">Frase-senha do backup</label><input type="password" id="restorePassword" autocomplete="off" required></div>
+            <button class="secondary" id="restoreBackup" type="submit">Restaurar cópia</button>
+          </form>
+          <p id="backupStatus" role="status" aria-live="polite"></p>
+        </details>
+      </div>
     </section>
     <section id="chat" class="page">
       <h3>Grupo do casal</h3><div class="chat">
@@ -70,5 +89,6 @@
   </div>
 </div>
 <script src="./app.js" defer></script>
+<script src="./backup.js" defer></script>
 </body>
 </html>
